@@ -1,0 +1,22 @@
+# Turns the archives of a published release into the image ghcr.io/smalltalk-calls/smalltalk.
+name: image
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: gh release download "$VERSION" --dir release
+      - run: sha256sum --check SHA256SUMS
+        working-directory: release
+      - run: echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - run: ./build-image.sh release "ghcr.io/$GITHUB_REPOSITORY" "$VERSION"

@@ -1,0 +1,31 @@
+# Settings go to the file .env next to this one, see https://github.com/smalltalk-calls/smalltalk
+name: smalltalk
+
+services:
+  smalltalk:
+    container_name: smalltalk
+    image: ${SMALLTALK_IMAGE:-ghcr.io/smalltalk-calls/smalltalk:latest}
+    command: ${SMALLTALK_VOICE_PORT:+-voice-listen :$SMALLTALK_VOICE_PORT} ${SMALLTALK_OPTIONS:-}
+    # Those of them that are set in .env.
+    environment: [SMALLTALK_SITE, SMALLTALK_BEHIND_PROXY, SMALLTALK_TRUSTED_PROXY, SMALLTALK_VOICE_ADDRESS]
+    ports:
+      - "${SMALLTALK_PORT:-443}:443/tcp"
+      # The voice: its own port, or the one of the site. Then the first line repeats the one above, and Compose
+      # opens it once.
+      - "${SMALLTALK_VOICE_PORT:-${SMALLTALK_PORT:-443}}:${SMALLTALK_VOICE_PORT:-443}/tcp"
+      - "${SMALLTALK_VOICE_PORT:-${SMALLTALK_PORT:-443}}:${SMALLTALK_VOICE_PORT:-443}/udp"
+    volumes: ["data:/data"]
+    restart: unless-stopped
+    # Of all rights of root, only access to files of others: a database restored with "docker compose cp"
+    # belongs to the user who has copied it. The program sees no files but its own.
+    cap_drop: [ALL]
+    cap_add: [DAC_OVERRIDE, FOWNER]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  data:

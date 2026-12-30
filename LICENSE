@@ -1,0 +1,40 @@
+SMALLTALK LICENSE
+
+Copyright (c) 2026 truermz (https://github.com/truermz). All rights reserved.
+
+By downloading, installing or using Smalltalk, you accept this license. If you do not accept it, do not use Smalltalk.
+
+1. Permission. You may install and use Smalltalk free of charge on any number of servers and for any purpose,
+   including inside a commercial organization. You may make copies for yourself and give unmodified copies to others
+   free of charge, together with this license.
+
+2. Restrictions. Without written permission of the copyright holder you may not:
+   - sell Smalltalk, or sell access to it as a service;
+   - modify Smalltalk or distribute modified copies;
+   - present Smalltalk as your own work or remove its notices;
+   - decompile, disassemble or otherwise reverse engineer Smalltalk, except where the law expressly allows it
+     regardless of this restriction.
+
+3. Ownership. Smalltalk is licensed, not sold. The copyright holder keeps all rights that this license does not
+   expressly grant. The source code is not provided.
+
+4. Versions and terms. This license applies to the version of Smalltalk it comes with. The copyright holder may
+   change, discontinue or license any other version, feature or service under different terms. Such a change does not
+   affect the rights granted here for a version you have already received.
+
+5. Works of others. Smalltalk contains works of others, listed in THIRD_PARTY_LICENSES.txt. They are governed by their
+   own licenses, and nothing here limits the rights those licenses give you.
+
+6. Your responsibility. You are responsible for the servers you run and for how they are used, including compliance
+   with the laws on communications, privacy, personal data and the interception of conversations. The administrator of
+   a server can listen to conversations on it, and participants are not notified when this happens. You must inform
+   participants and obtain their consent where the law requires it.
+
+7. Termination. Your rights under this license end if you violate it. You must then stop using Smalltalk and delete
+   your copies.
+
+8. No warranty. SMALLTALK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+9. Limitation of liability. TO THE EXTENT THE LAW ALLOWS, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY ARISING FROM SMALLTALK, ITS USE OR THE INABILITY TO USE IT.
