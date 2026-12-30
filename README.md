@@ -12,10 +12,10 @@ It ships as a single binary: web app, media server and database included.
 curl -fsSL https://github.com/smalltalk-calls/smalltalk/releases/latest/download/get-smalltalk.sh | sudo sh
 ```
 
-The installer checks the system, asks a few questions (Docker or systemd, domain, ports), starts Smalltalk and prints the admin
-password. Then open `https://<server>`. The admin panel is at `https://<server>/admin`.
+The installer checks the system, asks a few questions (Docker or systemd, domain, ports), starts Smalltalk and prints its
+address, the link to the admin panel, the login and the password.
 
-Run the same command later to update.
+Run the same command later to update, reinstall or remove Smalltalk.
 
 By downloading or using Smalltalk, you agree to the [license](LICENSE).
 
@@ -120,7 +120,7 @@ server, such as Cloudflare.
 curl -fsSL https://github.com/smalltalk-calls/smalltalk/releases/latest/download/get-smalltalk.sh | sudo sh
 ```
 
-The installer backs up the data, updates Smalltalk and rolls back if the new version does not start. Backups are in
+Choose “Update”. The installer backs up the data, updates Smalltalk and rolls back if the new version does not start. Backups are in
 `/opt/smalltalk/backups` (Docker) or `/var/backups/smalltalk` (systemd).
 
 To update Compose by hand, [back up](#back-up) the data and run:
@@ -135,6 +135,10 @@ For `docker run`, back up the data, run `docker pull ghcr.io/smalltalk-calls/sma
 the installation command. The data stays in the volume.
 
 To pin a version in Compose, add `SMALLTALK_IMAGE=ghcr.io/smalltalk-calls/smalltalk:v1.0.0` to `.env`.
+
+### Reinstall or remove
+
+Run the installer again and choose “Reinstall with other settings” or “Remove”. Both keep the data unless you choose otherwise.
 
 ### Reset the admin password
 
