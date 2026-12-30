@@ -77,7 +77,11 @@ port_is_taken() {
 # ---- Questions. The script itself comes through the standard input, so the answers are read from the terminal ----
 
 has_terminal() {
-  (: </dev/tty) 2>/dev/null
+  (: </dev/tty) 2>/dev/null || return 1
+  # sudo gives the terminal to a script from a pipe only when the script touches it, and "read" of Alpine waits for
+  # that forever. Setting the terminal to what it already is counts as a touch. Not elsewhere: sudo-rs of Ubuntu 26.04
+  # hangs because of it, and does well without.
+  if [ -e /etc/alpine-release ]; then stty "$(stty -g </dev/tty)" </dev/tty || true; fi
 }
 
 # ask <question> [default]: sets answer.
