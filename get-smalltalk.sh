@@ -621,7 +621,9 @@ update() {
 
 # Removing a project of Compose would remove everything else that the user has added to it.
 refuse_neighbours() {
-  services=$(cd "$home" && docker compose config --services) || fail "$home/compose.yaml cannot be read"
+  # Compose also prints warnings here, and they mean nothing to the person who reads the screen.
+  services=$(cd "$home" && docker compose config --services 2>"$work/output") ||
+    { show_output && fail "$home/compose.yaml cannot be read"; }
   [ "$services" = smalltalk ] || fail "$home/compose.yaml has other services too. Change it by hand"
 }
 

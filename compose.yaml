@@ -5,7 +5,7 @@ services:
   smalltalk:
     container_name: smalltalk
     image: ${SMALLTALK_IMAGE:-ghcr.io/smalltalk-calls/smalltalk:latest}
-    command: ${SMALLTALK_VOICE_PORT:+-voice-listen :$SMALLTALK_VOICE_PORT} ${SMALLTALK_OPTIONS:-}
+    command: ${SMALLTALK_VOICE_PORT:+-voice-listen :${SMALLTALK_VOICE_PORT:-}} ${SMALLTALK_OPTIONS:-}
     # Those of them that are set in .env.
     environment: [SMALLTALK_SITE, SMALLTALK_BEHIND_PROXY, SMALLTALK_TRUSTED_PROXY, SMALLTALK_VOICE_ADDRESS]
     ports:

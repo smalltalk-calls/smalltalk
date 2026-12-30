@@ -5,6 +5,8 @@ resources.
 
 It ships as a single binary: web app, media server and database included.
 
+![A call in Smalltalk: a shared screen, cameras and the chat](images/call.png)
+
 ## Quick start
 
 <!-- e2e: install -->
